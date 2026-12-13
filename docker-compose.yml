@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: glow-beauty-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: glow_beauty
+      POSTGRES_USER: glow_user
+      POSTGRES_PASSWORD: [CREDENCIAL_REVOCADA]
+    ports:
+      - "5432:5432"
+    volumes:
+      - glow_data:/var/lib/postgresql/data
+volumes:
+  glow_data:
