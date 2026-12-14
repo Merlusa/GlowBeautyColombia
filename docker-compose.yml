@@ -4,9 +4,9 @@ services:
     container_name: glow-beauty-db
     restart: unless-stopped
     environment:
-      POSTGRES_DB: glow_beauty
-      POSTGRES_USER: glow_user
-      POSTGRES_PASSWORD: [CREDENCIAL_REVOCADA]
+      POSTGRES_DB: "${POSTGRES_DB:?Configura POSTGRES_DB en el entorno privado o .env local}"
+      POSTGRES_USER: "${POSTGRES_USER:?Configura POSTGRES_USER en el entorno privado o .env local}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Configura POSTGRES_PASSWORD en el entorno privado o .env local}"
     ports:
       - "5432:5432"
     volumes:

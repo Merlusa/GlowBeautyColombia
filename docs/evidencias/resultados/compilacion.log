@@ -1,0 +1,13 @@
+
+> glow-beauty-frontend@1.0.0 build
+> tsc -b && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 44 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.36 kB │ gzip:  0.27 kB
+dist/assets/index-B_oW3cL8.css   63.30 kB │ gzip: 11.79 kB
+dist/assets/index-DdbOmm1Y.js   236.27 kB │ gzip: 70.39 kB
+✓ built in 1.32s

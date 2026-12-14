@@ -1,0 +1,8 @@
+Base cliente aislada verificada: glow_test_3b39fe65be97. La revisión del usuario no recibe escrituras.
+OK: entrada pública al catálogo y rechazo de operaciones administrativas sin sesión.
+OK: carrito premium con productos a cuatro tamaños y movimiento reducido respetado.
+OK: carrito invitado persistente, límites de stock, checkout exige cuenta y no descuenta existencias.
+OK: registro cliente real, sesión HttpOnly, conservación del carrito y autorización por rol.
+OK: pedido pendiente persistido, precios históricos, idempotencia y stock sin descuento anticipado.
+OK: pedidos privados entre clientes y actualización persistente de la cuenta.
+OK: responsive a 360/768/1024/1440, login válido/inválido, cierre de sesión y ninguna excepción JavaScript o advertencia React.

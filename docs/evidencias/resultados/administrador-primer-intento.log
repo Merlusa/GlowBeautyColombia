@@ -1,0 +1,48 @@
+OK: indicadores reales, stock mínimo individual, menú contraíble y acceso sin autenticación ficticia.
+OK: crear, editar, duplicados, desactivar y activar categorías/marcas; solo opciones activas.
+OK: carga de archivo, vista previa, rechazo de tipo inválido y foto persistida visible en catálogo; edición sin cambiar existencias.
+OK: registro, cancelar, detalle, edición sin alterar stock, filtros y relaciones persistidas en PostgreSQL aislado.
+OK: entradas, salidas, historial, stock insuficiente y desactivación segura con historial conservado.
+OK: confirmación administrativa real del pedido y descuento de inventario una sola vez.
+OK: eliminación física confirmada sin relaciones y paginación.
+OK: seis pantallas a 360, 768, 1024 y 1440 px; menú móvil, foco y Escape.
+OK: selección de perfil validada contra el rol real y acceso de vendedor limitado a pedidos.
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority \n' +
++     '    at img\n' +
++     '    at section\n' +
++     '    at main\n' +
++     '    at div\n' +
++     '    at div\n' +
++     '    at CustomerApp (http://localhost:5174/src/CustomerApp.tsx?t=1797213711978:102:39)\n' +
++     '    at App (http://localhost:5174/src/App.tsx?t=1797213711978:30:27)',
++   'Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority \n' +
++     '    at img\n' +
++     '    at section\n' +
++     '    at main\n' +
++     '    at div\n' +
++     '    at div\n' +
++     '    at CustomerApp (http://localhost:5174/src/CustomerApp.tsx?t=1797213711978:102:39)\n' +
++     '    at App (http://localhost:5174/src/App.tsx?t=1797213711978:30:27)',
++   'Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority \n' +
++     '    at img\n' +
++     '    at section\n' +
++     '    at main\n' +
++     '    at div\n' +
++     '    at div\n' +
++     '    at CustomerApp (http://localhost:5174/src/CustomerApp.tsx?t=1797213711978:102:39)\n' +
++     '    at App (http://localhost:5174/src/App.tsx?t=1797213711978:30:27)'
++ ]
+- []
+
+    at C:\Users\Melissa Urueta\OneDrive\Documentos\MELISSA URUETA BRAVO\UNIVERSIDAD\DESARROLLO\GlowBeautyColombia_Proyecto_Inicial\GlowBeautyColombia\frontend\tests\admin.browser.cjs:198:85 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

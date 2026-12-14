@@ -1,0 +1,52 @@
+{
+  "fecha_utc": "2026-12-14T02:48:48.860111+00:00",
+  "compilacion_frontend": "aprobada",
+  "pruebas_backend": {
+    "configuracion": 6,
+    "basicas": 7,
+    "aprobadas": 13,
+    "suite_completa_ejecutada": false,
+    "motivo": "Las suites de integracion preparan bases mediante migraciones, prohibidas en esta tarea."
+  },
+  "pip_check": "aprobado",
+  "docker_compose": {
+    "config_quiet": "aprobado",
+    "variables_obligatorias_vacias_rechazadas": 3,
+    "contenedores_iniciados": false
+  },
+  "backend_revision": {
+    "inicio": "aprobado",
+    "http_get_raiz_docs_catalogo_filtros_marcador": 200,
+    "productos_catalogo": 3
+  },
+  "datos_locales": {
+    "productos": 3,
+    "movimientos": 4,
+    "comparacion_filas_completas": "sin cambios"
+  },
+  "seguridad": {
+    "privados_excluidos": [
+      ".env",
+      "backend/.env"
+    ],
+    "valores_operativos_en_archivos_candidatos": false,
+    "valores_privados_en_bundle_frontend": false,
+    "historial_contaminado": [
+      "e5aeff4",
+      "dd1f428",
+      "7ff32fc",
+      "04887fb"
+    ],
+    "rotacion_local_pendiente": true,
+    "reutilizacion_en_produccion": "no verificada"
+  },
+  "acciones_no_realizadas": [
+    "migraciones",
+    "cambios_en_Render_PostgreSQL",
+    "cambios_variables_remotas",
+    "commits",
+    "push",
+    "despliegues",
+    "borrado_archivos"
+  ]
+}

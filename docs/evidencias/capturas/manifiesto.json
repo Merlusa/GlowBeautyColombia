@@ -1,0 +1,106 @@
+{
+  "generado": "2026-12-14T02:31:54.204Z",
+  "ejecucion": "2026-12-14T02:28:29.176Z",
+  "capturas": [
+    {
+      "archivo": "panel-admin-1440.png",
+      "procedencia": "Pruebas automatizadas con PostgreSQL aislado",
+      "sha256": "b93819abf33d27e159c3c0f914a6f70fb24de0d21c328e6aa7f8ba356b8a69ac"
+    },
+    {
+      "archivo": "productos-1440.png",
+      "procedencia": "Pruebas automatizadas con PostgreSQL aislado",
+      "sha256": "8127cb312a69aef8d57a4cba48a6c9a36d01af7595846d9f0c28cbc1a1779eef"
+    },
+    {
+      "archivo": "producto-nuevo-1440.png",
+      "procedencia": "Pruebas automatizadas con PostgreSQL aislado",
+      "sha256": "b83ad2e433600e45913b638f52e460a4b28234863b9cf2099917fc74a201048d"
+    },
+    {
+      "archivo": "categorias-1440.png",
+      "procedencia": "Pruebas automatizadas con PostgreSQL aislado",
+      "sha256": "99925a395de458f2bb2178d02a17c91ba34ed7ab61e9d161e81849f6ec1bac2b"
+    },
+    {
+      "archivo": "marcas-1440.png",
+      "procedencia": "Pruebas automatizadas con PostgreSQL aislado",
+      "sha256": "dca278f86833bb17ae78c99b8d6058a86e580234b692b15ca1c8f4704bf4e501"
+    },
+    {
+      "archivo": "acceso-administrativo.png",
+      "procedencia": "Pruebas automatizadas con PostgreSQL aislado",
+      "sha256": "cfe4b577f33d101d869c87d94b787dd29c8d9859e4499612f3f313e1241f5f81"
+    },
+    {
+      "archivo": "inventario-antes.png",
+      "procedencia": "Pruebas automatizadas con PostgreSQL aislado",
+      "sha256": "b56936a07f70266685a5fe64e691acb3efc17014d091099dfdf6870645d7aded"
+    },
+    {
+      "archivo": "inventario-stock-insuficiente.png",
+      "procedencia": "Pruebas automatizadas con PostgreSQL aislado",
+      "sha256": "9414139bf36e2c49ac736b207c58080c0454ed7295b341fd743f079edb6bd80b"
+    },
+    {
+      "archivo": "inventario-entrada.png",
+      "procedencia": "Pruebas automatizadas con PostgreSQL aislado",
+      "sha256": "aabdf3e267b775819cac6bbaf1118e32be2a14343fd9f0a2927893fbe5e0202d"
+    },
+    {
+      "archivo": "inventario-salida.png",
+      "procedencia": "Pruebas automatizadas con PostgreSQL aislado",
+      "sha256": "5934ff13553a1e318cd8cfe0ef8b22eebf4afaf3901e3a24ddb5385e300bf787"
+    },
+    {
+      "archivo": "carrito-1440.png",
+      "procedencia": "Pruebas automatizadas con PostgreSQL aislado",
+      "sha256": "769329af07c0fc93ab7987a26fa4eef48e0d0bbaab8520e1b7b88e9739731f03"
+    },
+    {
+      "archivo": "carrito-360.png",
+      "procedencia": "Pruebas automatizadas con PostgreSQL aislado",
+      "sha256": "5da506a8f50692c451b263f4195661614ceaaa2ec199d66d0aeef6ae7d823875"
+    },
+    {
+      "archivo": "pedidos-cliente-1440.png",
+      "procedencia": "Pruebas automatizadas con PostgreSQL aislado",
+      "sha256": "94e2b5df80193b42508d79d3267edf362daa323f14b1df3efd72b2a9ab593397"
+    },
+    {
+      "archivo": "cuenta-cliente-1440.png",
+      "procedencia": "Pruebas automatizadas con PostgreSQL aislado",
+      "sha256": "f6707b4c24bcaa690a95704bb06b5309d030e353cf120607c6f2ce536407306a"
+    },
+    {
+      "archivo": "vendedor-1440.png",
+      "procedencia": "Pruebas automatizadas con PostgreSQL aislado",
+      "sha256": "aebfb1b53e29630ffdb7fd14131d3b2b5b3f3ebfb4e1f68e4f6a33c90375aefd"
+    },
+    {
+      "archivo": "vendedor-360.png",
+      "procedencia": "Pruebas automatizadas con PostgreSQL aislado",
+      "sha256": "52efe103b5dc27b9aaced35e7bf798516b718ced7af9c7d9a275d2062b18bf7b"
+    },
+    {
+      "archivo": "catalogo-local-360.png",
+      "procedencia": "Revisión local: tres productos originales; inicialización de carrito interceptada",
+      "sha256": "418e97e07eb0f11e9506f41f4874c5370ae14ef5155db39d34e4aceb6e1da3ad"
+    },
+    {
+      "archivo": "catalogo-local-768.png",
+      "procedencia": "Revisión local: tres productos originales; inicialización de carrito interceptada",
+      "sha256": "9b19984ae8d123a6d6c7910e2cb8585d81334d637d89b009e54ff5f67627e5b2"
+    },
+    {
+      "archivo": "catalogo-local-1024.png",
+      "procedencia": "Revisión local: tres productos originales; inicialización de carrito interceptada",
+      "sha256": "5122236bf1d6f88437814fcf71ce43537dcb73c02b5caa741c9a1524c47b7910"
+    },
+    {
+      "archivo": "catalogo-local-1440.png",
+      "procedencia": "Revisión local: tres productos originales; inicialización de carrito interceptada",
+      "sha256": "0b0f0236dbabb7774cc4b8ae10feb22a2a7514758743c31edd6201e375766a8a"
+    }
+  ]
+}

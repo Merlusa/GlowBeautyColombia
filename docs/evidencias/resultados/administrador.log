@@ -1,0 +1,10 @@
+OK: indicadores reales, stock mínimo individual, menú contraíble y acceso sin autenticación ficticia.
+OK: crear, editar, duplicados, desactivar y activar categorías/marcas; solo opciones activas.
+OK: carga de archivo, vista previa, rechazo de tipo inválido y foto persistida visible en catálogo; edición sin cambiar existencias.
+OK: registro, cancelar, detalle, edición sin alterar stock, filtros y relaciones persistidas en PostgreSQL aislado.
+OK: entradas, salidas, historial, stock insuficiente y desactivación segura con historial conservado.
+OK: confirmación administrativa real del pedido y descuento de inventario una sola vez.
+OK: eliminación física confirmada sin relaciones y paginación.
+OK: seis pantallas a 360, 768, 1024 y 1440 px; menú móvil, foco y Escape.
+OK: selección de perfil validada contra el rol real y acceso de vendedor limitado a pedidos.
+OK: recuperación de API, recarga directa, rutas desconocidas y ninguna excepción o advertencia React.

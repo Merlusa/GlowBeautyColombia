@@ -1,0 +1,979 @@
+{
+  "info": {
+    "name": "Glow Beauty Colombia - Inventario aislado",
+    "description": "Preparada para evidencias manuales universitarias. NO ejecutada como evidencia Postman. Todas las solicitudes requieren la API local8012 en modo test y UUID coincidente. No usar con Render,8011 o datos del propietario. No exportar credenciales o cookies.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8012",
+      "type": "string"
+    },
+    {
+      "key": "test_run_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "admin_email",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "admin_password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "qa_category_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "qa_brand_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "qa_product_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "qa_delete_id",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "qa_stamp",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "qa_fixture_run_id",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "// Fail closed: the main request is blocked until the isolated server is verified.",
+          "const requestTemplate = pm.request.url.toString();",
+          "const originalTarget = pm.variables.replaceIn(requestTemplate);",
+          "pm.request.url.update('http://127.0.0.1:1/blocked');",
+          "function block(reason) {",
+          "  if (pm.execution && typeof pm.execution.skipRequest === 'function') pm.execution.skipRequest();",
+          "  throw new Error('SEGURIDAD: ' + reason);",
+          "}",
+          "if (!pm.execution || typeof pm.execution.skipRequest !== 'function') block('Actualiza Postman: se requiere pm.execution.skipRequest.');",
+          "const base = String(pm.variables.get('base_url') || '').replace(/\\/$/, '');",
+          "const runId = String(pm.variables.get('test_run_id') || '');",
+          "if (!/^http:\\/\\/(localhost|127\\.0\\.0\\.1):8012$/.test(base)) block('Solo se permite HTTP local en el puerto 8012.');",
+          "if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(runId)) block('Falta el UUID test_run_id de esta ejecucion.');",
+          "if (!(originalTarget === base + '/__review' || originalTarget.startsWith(base + '/api/'))) block('Destino de solicitud inesperado.');",
+          "let marker;",
+          "try {",
+          "  const response = await pm.sendRequest({url:base + '/__review',method:'GET'});",
+          "  if (response.code !== 200) block('No se obtuvo el marcador de pruebas.');",
+          "  marker = response.json();",
+          "} catch (error) { block('No se pudo verificar la API aislada.'); }",
+          "if (marker.isolated !== true || marker.mode !== 'test' || marker.run_id !== runId || !/^glow_test_[0-9a-f]{12}$/.test(marker.database || '')) block('La API no coincide con esta base de pruebas. Se rechaza la solicitud.');",
+          "if (pm.collectionVariables.get('qa_fixture_run_id') !== runId) {",
+          "  for (const key of ['qa_category_id','qa_brand_id','qa_product_id','qa_delete_id']) pm.collectionVariables.unset(key);",
+          "  pm.collectionVariables.set('qa_stamp', Date.now() + '-' + runId.slice(0,8));",
+          "  pm.collectionVariables.set('qa_fixture_run_id', runId);",
+          "}",
+          "for (const key of ['qa_category_id','qa_brand_id','qa_product_id','qa_delete_id','qa_stamp']) {",
+          "  const value = pm.collectionVariables.get(key);",
+          "  pm.variables.set(key, value === undefined ? '' : value);",
+          "}",
+          "// Re-resolve fixture IDs only after binding their values to the current test run.",
+          "const fixtureReferences = requestTemplate + (pm.request.body && pm.request.body.raw || '');",
+          "if (pm.info.requestName !== '00 Verificar aislamiento' && pm.info.requestName !== '01 Ingresar administrador') {",
+          "  for (const key of ['qa_category_id','qa_brand_id','qa_product_id','qa_delete_id']) {",
+          "    if (fixtureReferences.includes('{{' + key + '}}') && !/^\\d+$/.test(String(pm.variables.get(key) || ''))) block('Ejecuta primero la creacion del recurso QA requerido.');",
+          "  }",
+          "}",
+          "if (pm.info.requestName === '01 Ingresar administrador') {",
+          "  const email = String(pm.variables.get('admin_email') || '').trim();",
+          "  const password = String(pm.variables.get('admin_password') || '');",
+          "  if (!email || !password) block('Completa admin_email y admin_password solo en valores locales privados.');",
+          "  pm.request.body.raw = JSON.stringify({correo:email,password,perfil:'administrador'});",
+          "}",
+          "pm.request.url.update(pm.variables.replaceIn(requestTemplate));",
+          ""
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "00 Verificar aislamiento",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/__review"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const data=pm.response.json(); pm.expect(data.mode).to.eql('test'); pm.expect(data.run_id).to.eql(pm.variables.get('test_run_id'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "01 Ingresar administrador",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"correo\": \"{{admin_email}}\",\n  \"password\": \"{{admin_password}}\",\n  \"perfil\": \"administrador\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('Rol administrador real',()=>pm.expect(pm.response.json().rol).to.eql('administrador'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Consultar sesion",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.expect(pm.response.json().rol).to.eql('administrador');"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Crear categoria QA",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/categorias",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"QA categoria {{qa_stamp}}\",\n  \"descripcion\": \"Categoria de pruebas aisladas\",\n  \"activo\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) { const data=pm.response.json(); pm.expect(data.id).to.be.a('number'); pm.collectionVariables.set('qa_category_id', data.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 Crear marca QA",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/marcas",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"QA marca {{qa_stamp}}\",\n  \"descripcion\": \"Marca de pruebas aisladas\",\n  \"activo\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) { const data=pm.response.json(); pm.expect(data.id).to.be.a('number'); pm.collectionVariables.set('qa_brand_id', data.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Crear producto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/productos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"QA producto {{qa_stamp}}\",\n  \"categoria_id\": \"{{qa_category_id}}\",\n  \"marca_id\": \"{{qa_brand_id}}\",\n  \"descripcion\": \"Registro exclusivo de pruebas manuales aisladas\",\n  \"precio\": 15000,\n  \"stock\": 0,\n  \"stock_minimo\": 3,\n  \"imagen_url\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) { const data=pm.response.json(); pm.expect(data.id).to.be.a('number'); pm.collectionVariables.set('qa_product_id', data.id); }",
+              "pm.expect(pm.response.json().stock).to.eql(0);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Listar productos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/productos"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.expect(pm.response.json()).to.be.an('array');"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Consultar producto creado",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/productos/{{qa_product_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.expect(pm.response.json().stock).to.eql(0);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 Editar producto sin alterar stock",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/productos/{{qa_product_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"QA producto {{qa_stamp}}\",\n  \"categoria_id\": \"{{qa_category_id}}\",\n  \"marca_id\": \"{{qa_brand_id}}\",\n  \"descripcion\": \"Descripcion editada en Postman\",\n  \"precio\": 16000,\n  \"stock_minimo\": 3,\n  \"imagen_url\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.expect(pm.response.json().stock).to.eql(0); pm.expect(Number(pm.response.json().precio)).to.eql(16000);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 Registrar entrada de cinco",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/movimientos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"producto_id\": \"{{qa_product_id}}\",\n  \"tipo\": \"ENTRADA\",\n  \"cantidad\": 5,\n  \"observacion\": \"Evidencia Postman: entrada QA\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', function () { pm.response.to.have.status(201); });",
+              "pm.expect(pm.response.json().cantidad).to.eql(5);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Comprobar stock cinco",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/productos/{{qa_product_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.expect(pm.response.json().stock).to.eql(5);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "11 Registrar salida de dos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/movimientos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"producto_id\": \"{{qa_product_id}}\",\n  \"tipo\": \"SALIDA\",\n  \"cantidad\": 2,\n  \"observacion\": \"Evidencia Postman: salida QA\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', function () { pm.response.to.have.status(201); });",
+              "pm.expect(pm.response.json().cantidad).to.eql(2);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 Comprobar stock tres",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/productos/{{qa_product_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.expect(pm.response.json().stock).to.eql(3);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "13 Rechazar salida superior al stock",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/movimientos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"producto_id\": \"{{qa_product_id}}\",\n  \"tipo\": \"SALIDA\",\n  \"cantidad\": 999999,\n  \"observacion\": \"Operacion que debe rechazarse\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', function () { pm.response.to.have.status(409); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "14 Confirmar stock preservado",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/productos/{{qa_product_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.expect(pm.response.json().stock).to.eql(3);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Rechazar cantidad negativa",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/movimientos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"producto_id\": \"{{qa_product_id}}\",\n  \"tipo\": \"ENTRADA\",\n  \"cantidad\": -1\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 422', function () { pm.response.to.have.status(422); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "16 Producto inexistente",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/productos/2147483647"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', function () { pm.response.to.have.status(404); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "17 Consultar historial",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/movimientos"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "const own=pm.response.json().filter(x=>x.producto_id===Number(pm.variables.get('qa_product_id'))); pm.expect(own.length).to.eql(2); pm.expect(own.map(x=>x.tipo).sort()).to.eql(['ENTRADA','SALIDA']);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "18 Impedir borrado con historial",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/productos/{{qa_product_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 409', function () { pm.response.to.have.status(409); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "19 Desactivar conservando historial",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/productos/{{qa_product_id}}/estado",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"activo\": false\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.expect(pm.response.json().activo).to.eql(false);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "20 Crear producto eliminable sin movimientos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/productos",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"QA eliminable {{qa_stamp}}\",\n  \"categoria_id\": \"{{qa_category_id}}\",\n  \"marca_id\": \"{{qa_brand_id}}\",\n  \"descripcion\": \"Registro exclusivo de pruebas manuales aisladas\",\n  \"precio\": 15000,\n  \"stock\": 0,\n  \"stock_minimo\": 3,\n  \"imagen_url\": null\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', function () { pm.response.to.have.status(201); });",
+              "if (pm.response.code === 201) { const data=pm.response.json(); pm.expect(data.id).to.be.a('number'); pm.collectionVariables.set('qa_delete_id', data.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "21 Eliminar solo producto QA sin relaciones",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/productos/{{qa_delete_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "22 Comprobar eliminacion",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/productos/{{qa_delete_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 404', function () { pm.response.to.have.status(404); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "23 Consultar inventario",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/inventario"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              "pm.expect(pm.response.json()).to.be.an('array');"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "24 Cerrar sesion",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/logout",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "25 Comprobar cierre de sesion",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5174"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/auth/me"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 401', function () { pm.response.to.have.status(401); });",
+              ""
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

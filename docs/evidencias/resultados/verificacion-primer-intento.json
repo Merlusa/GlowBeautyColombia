@@ -1,0 +1,27 @@
+{
+  "inicio": "2026-12-14T02:26:36.350Z",
+  "fin": "2026-12-14T02:28:06.055Z",
+  "resultados": [
+    {
+      "nombre": "compilacion",
+      "aprobado": true,
+      "codigo": 0
+    },
+    {
+      "nombre": "backend",
+      "aprobado": true,
+      "codigo": 0
+    },
+    {
+      "nombre": "cliente",
+      "aprobado": false,
+      "codigo": 1
+    },
+    {
+      "nombre": "administrador",
+      "aprobado": false,
+      "codigo": 1
+    }
+  ],
+  "alcance": "Local. Backend y navegador usan PostgreSQL aislado; no producción."
+}

@@ -1,0 +1,11 @@
+{
+  "nueva_credencial_en_archivos_publicables": false,
+  "archivos_y_copias_privadas_excluidos": true,
+  "cantidad_copias_originales": 2,
+  "contexto_docker_local_confirmado": true,
+  "compose_conexion_tcp_nueva_verificada": true,
+  "fastapi_http_200_verificado": true,
+  "credencial_anterior_rechazada_tcp": true,
+  "migraciones_ejecutadas": false,
+  "produccion_modificada": false
+}

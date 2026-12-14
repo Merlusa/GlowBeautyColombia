@@ -1,0 +1,38 @@
+{
+  "fecha_utc": "2026-12-14T03:12:24.389073+00:00",
+  "archivos_del_proyecto_completo": 128,
+  "modulos_requeridos_presentes": true,
+  "migraciones_presentes": [
+    "0001",
+    "0002",
+    "0003",
+    "0004",
+    "0005"
+  ],
+  "credenciales_operativas_en_candidatos": false,
+  "patrones_secretos_reconocibles_detectados": false,
+  "credencial_antigua_en_configuracion_produccion_local_revisada": false,
+  "referencias_antiguas_solo_en_copias_privadas_de_rotacion": 2,
+  "configuracion_remota_produccion_verificada": false,
+  "historial_que_requiere_plan": [
+    "e5aeff4",
+    "dd1f428",
+    "7ff32fc",
+    "04887fb"
+  ],
+  "remoto_comprobado": "04887fb05307727b8425b122f1ca309a0a9a74a7",
+  "historial_reescrito": false,
+  "commit_creado": false,
+  "push_realizado": false,
+  "despliegue_realizado": false,
+  "migraciones_ejecutadas": false,
+  "alcance": "Auditoria del arbol actual y preparacion del conjunto; patrones no son garantia absoluta sobre secretos desconocidos.",
+  "indice_auditado": {
+    "archivos_proyecto": 128,
+    "nuevos": 109,
+    "modificados": 12,
+    "eliminados": 0,
+    "secretos_operativos_detectados": false,
+    "privados_incluidos": false
+  }
+}

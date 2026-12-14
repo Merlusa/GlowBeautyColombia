@@ -2,6 +2,7 @@
 backend/.venv/
 __pycache__/
 *.pyc
+backend/.review-db.json
 
 # Archivos privados
 .env
@@ -11,6 +12,18 @@ __pycache__/
 # React
 frontend/node_modules/
 frontend/dist/
+*.tsbuildinfo
+
+# Resultados locales: trazas y reportes pueden contener cookies o datos privados.
+frontend/test-results/
+frontend/playwright-report/
+
+# Respaldos y archivos privados de operación; nunca se publican.
+/backups/
+/artifacts/private/
+*.dump
+*.backup
+.pgpass
 
 # Editor
 .vscode/

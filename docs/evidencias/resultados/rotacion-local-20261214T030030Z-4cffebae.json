@@ -1,0 +1,37 @@
+{
+  "rotacion_completada": true,
+  "migraciones_ejecutadas": false,
+  "bases_recreadas": false,
+  "contenedores_recreados": false,
+  "instancia_docker_identificada": true,
+  "volumen_persistente_conservado": true,
+  "autenticacion_scram": true,
+  "credencial_nueva_verificada": true,
+  "credencial_anterior_rechazada": true,
+  "compose_recibe_credencial_nueva": true,
+  "resto_configuracion_conservado": true,
+  "copias_originales_privadas_excluidas": true,
+  "fecha_utc": "2026-12-14T03:00:31.510763+00:00",
+  "datos": {
+    "fuente": {
+      "productos": {
+        "filas": 3,
+        "sin_cambios": true
+      },
+      "movimientos_inventario": {
+        "filas": 4,
+        "sin_cambios": true
+      }
+    },
+    "revision": {
+      "productos": {
+        "filas": 3,
+        "sin_cambios": true
+      },
+      "movimientos_inventario": {
+        "filas": 4,
+        "sin_cambios": true
+      }
+    }
+  }
+}

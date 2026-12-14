@@ -1,0 +1,38 @@
+Base cliente aislada verificada: glow_test_0b6865f2bd1f. La revisión del usuario no recibe escrituras.
+OK: entrada pública al catálogo y rechazo de operaciones administrativas sin sesión.
+OK: carrito premium con productos a cuatro tamaños y movimiento reducido respetado.
+OK: carrito invitado persistente, límites de stock, checkout exige cuenta y no descuenta existencias.
+OK: registro cliente real, sesión HttpOnly, conservación del carrito y autorización por rol.
+OK: pedido pendiente persistido, precios históricos, idempotencia y stock sin descuento anticipado.
+OK: pedidos privados entre clientes y actualización persistente de la cuenta.
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority \n' +
++     '    at img\n' +
++     '    at section\n' +
++     '    at main\n' +
++     '    at div\n' +
++     '    at div\n' +
++     '    at CustomerApp (http://localhost:5174/src/CustomerApp.tsx?t=1797213711978:102:39)\n' +
++     '    at App (http://localhost:5174/src/App.tsx?t=1797213711978:30:27)',
++   'Warning: React does not recognize the `%s` prop on a DOM element. If you intentionally want it to appear in the DOM as a custom attribute, spell it as lowercase `%s` instead. If you accidentally passed it from a parent component, remove it from the DOM element.%s fetchPriority fetchpriority \n' +
++     '    at img\n' +
++     '    at section\n' +
++     '    at main\n' +
++     '    at div\n' +
++     '    at div\n' +
++     '    at CustomerApp (http://localhost:5174/src/CustomerApp.tsx?t=1797213711978:102:39)\n' +
++     '    at App (http://localhost:5174/src/App.tsx?t=1797213711978:30:27)'
++ ]
+- []
+
+    at C:\Users\Melissa Urueta\OneDrive\Documentos\MELISSA URUETA BRAVO\UNIVERSIDAD\DESARROLLO\GlowBeautyColombia_Proyecto_Inicial\GlowBeautyColombia\frontend\tests\customer.browser.cjs:276:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [Array],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}

@@ -1,11 +1,17 @@
 import os
+from pathlib import Path
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, DeclarativeBase
 
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "[CREDENCIAL_REVOCADA]"
-)
+# Load only the backend private file; platform/process variables take priority.
+load_dotenv(Path(__file__).resolve().parents[1] / '.env', override=False, interpolate=False)
+DATABASE_URL = os.getenv('DATABASE_URL', '').strip()
+if not DATABASE_URL:
+    raise RuntimeError(
+        'DATABASE_URL no configurada. Define la variable en el entorno o en '
+        'backend/.env privado. No compartas su valor.'
+    )
 
 # Adaptar la dirección de Render al controlador Psycopg 3
 if DATABASE_URL.startswith("postgres://"):

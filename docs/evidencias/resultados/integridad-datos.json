@@ -1,0 +1,36 @@
+{
+  "fuente_local": {
+    "productos": {
+      "filas": 3,
+      "sin_cambios": true,
+      "sha256": "1acb3222066f9698b19c1d0c923dafc0af2c5085c38a69b25bb7ccf2a925e1da"
+    },
+    "movimientos_inventario": {
+      "filas": 4,
+      "sin_cambios": true,
+      "sha256": "471d510fffe48dcd083cb5fadec734243965c1c2a03a1756ffaceeb5ad3bf2f6"
+    }
+  },
+  "revision_local": {
+    "productos": {
+      "filas": 3,
+      "sin_cambios": true,
+      "sha256": "dad7cc69d608380ba768a653a95c19b7fe3ec90eb1f503bba3552a75abd87fe2"
+    },
+    "movimientos_inventario": {
+      "filas": 4,
+      "sin_cambios": true,
+      "sha256": "471d510fffe48dcd083cb5fadec734243965c1c2a03a1756ffaceeb5ad3bf2f6"
+    },
+    "categorias": {
+      "filas": 2,
+      "sin_cambios": true,
+      "sha256": "f0817acb785d468ab19a124de2dc443693ce834be24730c24b4e019918428814"
+    },
+    "marcas": {
+      "filas": 1,
+      "sin_cambios": true,
+      "sha256": "c8d751a6257afcdd6de06c9bb562e4dfd96eed616aba5fab2b8f0d29336724ea"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+.seller-workspace { max-width: 1440px; margin: auto; padding: 24px; }
+.seller-header, .seller-header > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.seller-header .brand { color: var(--color-primary); text-decoration: none; }
+.seller-header small { display: block; letter-spacing: .25em; font-size: 9px; }
+.seller-workspace .page-header { margin: 24px 0; }
+@media (max-width: 600px) { .seller-workspace { padding: 12px; } .seller-header > div { gap: 8px; } }
